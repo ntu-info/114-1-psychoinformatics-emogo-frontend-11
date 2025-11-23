@@ -2,20 +2,23 @@ import { Stack } from "expo-router";
 
 export default function RootLayout() {
   return (
-    <>
-      {/* Root stack controls screen transitions for the whole app */}
-      <Stack>
-        {/* The (tabs) group is one Stack screen with its own tab navigator */}
-        <Stack.Screen
-          name="(tabs)"
-          options={{ headerShown: false }}
-        />
-        {/* This screen is pushed on top of tabs when you navigate to /details */}
-        <Stack.Screen
-          name="details"
-          options={{ title: "Details" }}
-        />
-      </Stack>
-    </>
+    <Stack screenOptions={{ headerShown: true, headerBackTitle: "Back" }}>
+      <Stack.Screen
+        name="(tabs)"
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="details"
+        options={{ title: "Details" }}
+      />
+      <Stack.Screen
+        name="camera"
+        options={{ title: "Record Vlog" }}
+      />
+      <Stack.Screen
+        name="dataview"
+        options={{ title: "View Data" }}
+      />
+    </Stack>
   );
 }
